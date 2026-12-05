@@ -5,6 +5,8 @@ el pipeline entrenado en Taller_ML_no_supervisado..ipynb.
 """
 
 # Librerías estándar y de ciencia de datos
+from pathlib import Path
+
 import joblib  # Para cargar el diccionario con los modelos y escaladores serializados
 import numpy as np  # Para operaciones numéricas y manejo de valores nulos (np.nan)
 import pandas as pd  # Para manipulación tabular de los documentos extraídos de MongoDB
@@ -28,14 +30,14 @@ st.set_page_config(
 MONGO_URI = "mongodb+srv://estudiante_taller:claseIA@cluster0.wrt7oj0.mongodb.net/"
 DB_NAME = "ecommerce_taller"
 COLLECTION_NAME = "ordenes"
-MODEL_PATH = "modelo_no_supervisado.joblib"  # Archivo generado por el notebook
+MODEL_PATH = Path(__file__).resolve().parent / "modelo_no_supervisado.joblib"  # Archivo generado por el notebook
 
 
 # ==============================================================================
 # CARGA DE MODELO Y DATOS
 # ==============================================================================
 @st.cache_resource
-def cargar_artefactos(path: str = MODEL_PATH) -> dict | None:
+def cargar_artefactos(path: str | Path = MODEL_PATH) -> dict | None:
     """
     Carga el pipeline entrenado desde disco usando @st.cache_resource.
     Se usa cache_resource porque los modelos de scikit-learn y escaladores
